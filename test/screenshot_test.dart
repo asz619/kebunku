@@ -34,9 +34,13 @@ Future<void> foto(WidgetTester t, String nama) async {
 }
 
 Future<void> ketuk(WidgetTester t, Finder f) async {
-  for (var i = 0; f.hitTestable().evaluate().isEmpty; i++) {
+  for (var i = 0; f.evaluate().isEmpty; i++) {
     if (i > 30) throw TestFailure('Tidak ketemu: $f');
     await jeda(t, 200);
+  }
+  if (f.hitTestable().evaluate().isEmpty) {
+    await t.ensureVisible(f.first);
+    await jeda(t);
   }
   await t.tap(f.hitTestable().first);
   await jeda(t);
@@ -162,6 +166,8 @@ void main() {
     t.view.devicePixelRatio = 2.625;
     addTearDown(t.view.reset);
 
+    // Tanpa ini tombol yang baru diketuk tampil dengan bingkai fokus tebal.
+    FocusManager.instance.highlightStrategy = FocusHighlightStrategy.alwaysTouch;
     await t.runAsync(muatFont);
     SharedPreferences.setMockInitialValues({'setuju_disclaimer_v1': true});
     await t.runAsync(() async {
@@ -181,7 +187,7 @@ void main() {
     });
 
     await langkah('baca pupuk', () async {
-      await ketuk(t, find.text('Memilih & Memakai Pupuk'));
+      await ketuk(t, find.text('Memilih & Memakai Pupuk', skipOffstage: false));
       await foto(t, 'baca-pupuk');
       await kembali(t);
     });

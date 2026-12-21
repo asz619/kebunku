@@ -27,8 +27,15 @@ jobs:
       - name: Periksa kode
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
+      # Bila gagal, baris pentingnya ditampilkan sebagai anotasi (bisa dibaca tanpa login).
       - name: Tes otomatis
-        run: flutter test test/app_test.dart
+        run: |
+          set -o pipefail
+          flutter test test/app_test.dart --reporter expanded 2>&1 | tee hasil-tes.txt || {
+            grep -iE "expected|actual|which|exception|error|failed|tidak ketemu|app_test.dart:" hasil-tes.txt | head -40 |
+              while IFS= read -r l; do echo "::error::$l"; done
+            exit 1
+          }
 
       # Folder android/ dibuat otomatis di server, jadi tidak perlu Android Studio di komputer.
       - name: Siapkan project Android

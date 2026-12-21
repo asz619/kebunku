@@ -10,6 +10,14 @@ import 'package:kebunku/main.dart';
 import 'package:kebunku/models.dart';
 import 'package:kebunku/simpan.dart';
 
+/// Gulir sampai terlihat, lalu ketuk.
+Future<void> ketuk(WidgetTester t, Finder f) async {
+  await t.ensureVisible(f.first);
+  await t.pumpAndSettle();
+  await t.tap(f.hitTestable().first);
+  await t.pumpAndSettle();
+}
+
 Finder navigasi(String label) => find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
 
 void main() {
@@ -95,8 +103,7 @@ void main() {
     // Buka satu panduan.
     await t.tap(navigasi('Panduan'));
     await t.pumpAndSettle();
-    await t.tap(find.text(pBenih.judul).hitTestable().first);
-    await t.pumpAndSettle();
+    await ketuk(t, find.text(pBenih.judul));
     expect(find.text('Membaca label kemasan benih'), findsOneWidget);
     expect(find.textContaining('salah satu metode'), findsWidgets);
     await t.pageBack();
@@ -105,8 +112,7 @@ void main() {
     // Lihat profil tanaman.
     await t.tap(navigasi('Tanaman'));
     await t.pumpAndSettle();
-    await t.tap(find.text('Cabai Rawit').hitTestable());
-    await t.pumpAndSettle();
+    await ketuk(t, find.text('Cabai Rawit'));
     expect(find.text('Langkah menanam'), findsOneWidget);
     await t.pageBack();
     await t.pumpAndSettle();
@@ -118,11 +124,9 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('Pilih tanaman'));
     await t.pumpAndSettle();
-    await t.tap(find.text('Kangkung Darat').hitTestable());
-    await t.pumpAndSettle();
+    await ketuk(t, find.text('Kangkung Darat'));
     expect(find.text('Perkiraan jadwal'), findsOneWidget);
-    await t.tap(find.text('Simpan'));
-    await t.pumpAndSettle();
+    await ketuk(t, find.text('Simpan'));
 
     expect(Simpan.i.aktif.length, 1);
     expect(find.text('Perkiraan panen'), findsOneWidget);
@@ -130,8 +134,7 @@ void main() {
     // Tambah catatan siram.
     await t.tap(find.text('Catat'));
     await t.pumpAndSettle();
-    await t.tap(find.text('Simpan catatan'));
-    await t.pumpAndSettle();
+    await ketuk(t, find.text('Simpan catatan'));
     expect(Simpan.i.aktif.first.catatan.length, 1);
     expect(Simpan.i.aktif.first.catatan.first.jenis, JenisCatatan.siram);
 
