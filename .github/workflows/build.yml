@@ -32,7 +32,7 @@ jobs:
         run: |
           set -o pipefail
           flutter test test/app_test.dart --reporter expanded 2>&1 | tee hasil-tes.txt || {
-            grep -iE -A 3 "EXCEPTION CAUGHT|Expected:|error-causing widget|overflowed by" hasil-tes.txt | grep -v "^\s*$" | head -60 |
+            grep -iE -A 3 "EXCEPTION CAUGHT|Expected:|error-causing widget|overflowed by|test/app_test.dart:" hasil-tes.txt | grep -v "^\s*$" | head -60 |
               while IFS= read -r l; do echo "::error::$l"; done
             exit 1
           }
