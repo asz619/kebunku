@@ -105,8 +105,8 @@ void main() {
     // Buka satu panduan.
     await t.tap(navigasi('Panduan'));
     await t.pumpAndSettle();
-    await ketuk(t, find.descendant(of: find.byType(DaftarPanduan), matching: find.text(pBenih.judul)));
-    expect(find.text('Membaca label kemasan benih'), findsOneWidget);
+    await ketuk(t, find.descendant(of: find.byType(DaftarPanduan), matching: find.text(pMulai.judul)));
+    expect(find.text('Perlengkapan dasar'), findsOneWidget);
     expect(find.textContaining('salah satu metode'), findsWidgets);
     await t.pageBack();
     await t.pumpAndSettle();

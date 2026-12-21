@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:kebunku/format.dart';
+import 'package:kebunku/layar/panduan.dart';
 import 'package:kebunku/main.dart';
 import 'package:kebunku/models.dart';
 import 'package:kebunku/simpan.dart';
@@ -187,7 +188,11 @@ void main() {
     });
 
     await langkah('baca pupuk', () async {
-      await ketuk(t, find.text('Memilih & Memakai Pupuk', skipOffstage: false));
+      final judul = find.descendant(of: find.byType(DaftarPanduan), matching: find.text('Memilih & Memakai Pupuk'));
+      await t.scrollUntilVisible(judul, 300,
+          scrollable: find.descendant(of: find.byType(DaftarPanduan), matching: find.byType(Scrollable)).first);
+      await jeda(t);
+      await ketuk(t, judul);
       await foto(t, 'baca-pupuk');
       await kembali(t);
     });
