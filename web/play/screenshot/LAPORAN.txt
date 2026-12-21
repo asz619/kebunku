@@ -1,0 +1,11 @@
+font Roboto: 24, ikon: 1, emoji: 1
+OK  beranda
+OK  panduan
+GAGAL  baca pupuk: Tidak ketemu: Found 0 widgets with text "Memilih & Memakai Pupuk": []
+OK  tanaman
+GAGAL  profil cabai: Tidak ketemu: Found 1 widget with text "Cabai Rawit": [
+  Text("Cabai Rawit", inherit: true, weight: 600, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]
+OK  kebunku
+OK  detail-cabai
+OK  alat
