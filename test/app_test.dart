@@ -115,7 +115,7 @@ void main() {
     await t.tap(navigasi('Tanaman'));
     await t.pumpAndSettle();
     await ketuk(t, find.descendant(of: find.byType(DaftarTanaman), matching: find.text('Cabai Rawit')));
-    expect(find.text('Langkah menanam'), findsOneWidget);
+    expect(find.text('Capsicum frutescens'), findsOneWidget);
     await t.binding.handlePopRoute();
     await t.pumpAndSettle();
 
