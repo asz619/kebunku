@@ -7,6 +7,7 @@ import '../jadwal.dart';
 import '../simpan.dart';
 import '../widgets.dart';
 import 'kebun.dart';
+import 'kendala.dart';
 import 'panduan.dart';
 import 'tanaman.dart';
 import 'tentang.dart';
@@ -84,6 +85,7 @@ class Beranda extends StatelessWidget {
           ),
         ),
         const KotakDisclaimer(),
+        const KartuCekKendala(),
         if (aktif.isEmpty) ...[
           const JudulBagian('Langkah pertama'),
           KartuPanduan(pMulai),

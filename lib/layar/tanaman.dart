@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../data/kendala.dart';
 import '../data/panduan.dart';
 import '../data/tanaman.dart';
 import '../models.dart';
 import '../widgets.dart';
 import 'kebun.dart';
+import 'kendala.dart';
 import 'panduan.dart';
 
 class DaftarTanaman extends StatefulWidget {
@@ -190,6 +192,15 @@ class ProfilTanaman extends StatelessWidget {
           Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: IsiBlok([poin(t.pupuk)])),
           const JudulBagian('Hama & penyakit yang sering muncul'),
           Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: IsiBlok([poin(t.hama)])),
+          for (final k in kendalaKhusus(t.id)) KartuKendala(k),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+            child: OutlinedButton.icon(
+              onPressed: () => bukaCekKendala(context, tanamanId: t.id),
+              icon: const Icon(Icons.healing_outlined),
+              label: Text('Cek kendala ${t.nama} dari gejala'),
+            ),
+          ),
           const JudulBagian('Tanda siap panen'),
           Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: IsiBlok([p(t.siapPanen)])),
           if (t.tips.isNotEmpty) ...[

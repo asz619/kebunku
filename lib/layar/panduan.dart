@@ -4,6 +4,7 @@ import '../data/panduan.dart';
 import '../models.dart';
 import '../simpan.dart';
 import '../widgets.dart';
+import 'kendala.dart';
 
 class DaftarPanduan extends StatelessWidget {
   const DaftarPanduan({super.key});
@@ -18,6 +19,7 @@ class DaftarPanduan extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 24),
           children: [
             const KotakDisclaimer(),
+            const KartuCekKendala(),
             for (final k in semuaKelompok) ...[
               JudulBagian(k.judul),
               for (final p in k.daftar) KartuPanduan(p),

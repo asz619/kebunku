@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:kebunku/data/kendala.dart';
 import 'package:kebunku/data/panduan.dart';
 import 'package:kebunku/data/tanaman.dart';
 import 'package:kebunku/format.dart';
@@ -66,6 +67,25 @@ void main() {
         // Setiap tanaman bisa dibuatkan agenda tanpa error.
         expect(Status(TanamanKu(id: 'z', tanamanId: t.id, label: '', mulai: hariIni(), dariSemai: true)).agenda,
             isNotEmpty);
+      }
+    });
+
+    test('semua kendala lengkap dan menunjuk tanaman yang ada', () {
+      final idTanaman = {for (final t in daftarTanaman) t.id};
+      final id = <String>{};
+      for (final k in daftarKendala) {
+        expect(id.add(k.id), isTrue, reason: 'id ganda: ${k.id}');
+        expect(k.bagian, isNotEmpty, reason: k.id);
+        expect(k.gejala, isNotEmpty, reason: k.id);
+        expect(k.penanganan, isNotEmpty, reason: k.id);
+        expect(k.pencegahan, isNotEmpty, reason: k.id);
+        for (final t in k.tanaman) {
+          expect(idTanaman.contains(t), isTrue, reason: '${k.id} -> $t');
+        }
+      }
+      // Setiap bagian tanaman punya minimal satu kendala.
+      for (final b in BagianTanaman.values) {
+        expect(daftarKendala.any((k) => k.bagian.contains(b)), isTrue, reason: b.name);
       }
     });
 
@@ -153,5 +173,14 @@ void main() {
     await t.tap(navigasi('Alat'));
     await t.pumpAndSettle();
     expect(find.text('Total media'), findsOneWidget);
+
+    // Cek kendala dari Beranda: saring bagian buah, buka antraknosa.
+    await t.tap(navigasi('Beranda'));
+    await t.pumpAndSettle();
+    await ketuk(t, find.text('Tanaman bermasalah?'));
+    expect(find.text('Cek Kendala Tanaman'), findsOneWidget);
+    await ketuk(t, find.widgetWithText(ChoiceChip, 'Bunga & buah'));
+    await ketuk(t, find.text('Antraknosa (patek)'));
+    expect(find.text('Gejala yang terlihat'), findsOneWidget);
   });
 }

@@ -421,6 +421,7 @@ final pHama = Panduan(
       'Bila serangan parah, boleh memakai pestisida dari toko pertanian.',
     ]),
     awas('Pestisida (termasuk yang nabati) tetap bisa mengiritasi kulit dan mata. Pakai sarung tangan, jauhkan dari anak-anak, dan cuci hasil panen sebelum dimakan. Bila memakai pestisida kimia, wajib mengikuti dosis di label dan memperhatikan masa tunggu sebelum panen.'),
+    tips('Tidak yakin masalahnya apa? Buka "Tanaman bermasalah?" di Beranda atau Panduan, lalu cari dari gejala yang terlihat.'),
     tips('Catat setiap serangan hama di menu Kebunku. Lama-lama Anda akan tahu hama apa yang sering datang di musim tertentu.'),
   ],
 );

@@ -6,6 +6,7 @@ import '../jadwal.dart';
 import '../models.dart';
 import '../simpan.dart';
 import '../widgets.dart';
+import 'kendala.dart';
 import 'tanaman.dart';
 
 class DaftarKebun extends StatefulWidget {
@@ -531,6 +532,7 @@ class _Detail extends StatelessWidget {
               style: TextStyle(fontSize: 12.5, color: Color(0xFF6D6D6D)),
             ),
           ),
+          if (!t.selesai) KartuCekKendala(tanamanId: t.tanamanId),
           JudulBagian('Catatan (${t.catatan.length})'),
           if (t.catatan.isEmpty)
             Padding(

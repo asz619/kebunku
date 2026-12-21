@@ -219,6 +219,20 @@ void main() {
       await kembali(t);
     });
 
+    await langkah('cek kendala', () async {
+      await ketuk(t, navigasi('Beranda'));
+      await ketuk(t, find.text('Tanaman bermasalah?'));
+      await ketuk(t, find.widgetWithText(ChoiceChip, 'Bunga & buah'));
+      await foto(t, 'cek-kendala');
+    });
+
+    await langkah('detail kendala', () async {
+      await ketuk(t, find.text('Antraknosa (patek)'));
+      await foto(t, 'detail-kendala');
+      await kembali(t);
+      await kembali(t);
+    });
+
     await langkah('alat', () async {
       await ketuk(t, navigasi('Alat'));
       await foto(t, 'alat');
