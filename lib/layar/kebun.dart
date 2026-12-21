@@ -38,7 +38,7 @@ class _DaftarKebunState extends State<DaftarKebun> {
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
                 child: SegmentedButton<bool>(
                   segments: [
-                    ButtonSegment(value: false, label: Text('Sedang ditanam (${Simpan.i.aktif.length})')),
+                    ButtonSegment(value: false, label: Text('Ditanam (${Simpan.i.aktif.length})')),
                     ButtonSegment(value: true, label: Text('Selesai (${Simpan.i.arsip.length})')),
                   ],
                   selected: {_arsip},
@@ -299,8 +299,8 @@ class _FormTanamState extends State<FormTanam> {
             const SizedBox(height: 6),
             SegmentedButton<bool>(
               segments: const [
-                ButtonSegment(value: true, label: Text('Menyemai benih'), icon: Icon(Icons.grain)),
-                ButtonSegment(value: false, label: Text('Bibit siap tanam'), icon: Icon(Icons.spa_outlined)),
+                ButtonSegment(value: true, label: Text('Benih')),
+                ButtonSegment(value: false, label: Text('Bibit jadi')),
               ],
               selected: {_dariSemai},
               onSelectionChanged: (s) => setState(() => _dariSemai = s.first),

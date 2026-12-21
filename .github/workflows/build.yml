@@ -32,7 +32,7 @@ jobs:
         run: |
           set -o pipefail
           flutter test test/app_test.dart --reporter expanded 2>&1 | tee hasil-tes.txt || {
-            grep -iE "expected|actual|which|exception|error|failed|tidak ketemu|app_test.dart:" hasil-tes.txt | head -40 |
+            grep -iE -A 8 "EXCEPTION CAUGHT|Expected:" hasil-tes.txt | grep -v "^\s*$" | head -60 |
               while IFS= read -r l; do echo "::error::$l"; done
             exit 1
           }

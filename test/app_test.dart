@@ -6,6 +6,8 @@ import 'package:kebunku/data/panduan.dart';
 import 'package:kebunku/data/tanaman.dart';
 import 'package:kebunku/format.dart';
 import 'package:kebunku/jadwal.dart';
+import 'package:kebunku/layar/panduan.dart';
+import 'package:kebunku/layar/tanaman.dart';
 import 'package:kebunku/main.dart';
 import 'package:kebunku/models.dart';
 import 'package:kebunku/simpan.dart';
@@ -103,7 +105,7 @@ void main() {
     // Buka satu panduan.
     await t.tap(navigasi('Panduan'));
     await t.pumpAndSettle();
-    await ketuk(t, find.text(pBenih.judul));
+    await ketuk(t, find.descendant(of: find.byType(DaftarPanduan), matching: find.text(pBenih.judul)));
     expect(find.text('Membaca label kemasan benih'), findsOneWidget);
     expect(find.textContaining('salah satu metode'), findsWidgets);
     await t.pageBack();
@@ -112,7 +114,7 @@ void main() {
     // Lihat profil tanaman.
     await t.tap(navigasi('Tanaman'));
     await t.pumpAndSettle();
-    await ketuk(t, find.text('Cabai Rawit'));
+    await ketuk(t, find.descendant(of: find.byType(DaftarTanaman), matching: find.text('Cabai Rawit')));
     expect(find.text('Langkah menanam'), findsOneWidget);
     await t.pageBack();
     await t.pumpAndSettle();
@@ -124,7 +126,10 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('Pilih tanaman'));
     await t.pumpAndSettle();
-    await ketuk(t, find.text('Kangkung Darat'));
+    await ketuk(
+        t,
+        find.descendant(
+            of: find.byWidgetPredicate((w) => w is DaftarTanaman && w.pilih), matching: find.text('Kangkung Darat')));
     expect(find.text('Perkiraan jadwal'), findsOneWidget);
     await ketuk(t, find.text('Simpan'));
 

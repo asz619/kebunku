@@ -15,6 +15,8 @@ class LayarAlat extends StatelessWidget {
         appBar: AppBar(
           title: const Text('Alat Hitung'),
           bottom: const TabBar(
+            isScrollable: true,
+            tabAlignment: TabAlignment.start,
             tabs: [
               Tab(text: 'Media tanam'),
               Tab(text: 'Takaran pupuk'),
@@ -254,8 +256,8 @@ class _HitungLarutanState extends State<HitungLarutan> {
         const SizedBox(height: 14),
         SegmentedButton<bool>(
           segments: const [
-            ButtonSegment(value: false, label: Text('Pupuk padat (gram)')),
-            ButtonSegment(value: true, label: Text('Pupuk cair (ml)')),
+            ButtonSegment(value: false, label: Text('Padat (gram)')),
+            ButtonSegment(value: true, label: Text('Cair (ml)')),
           ],
           selected: {_cair},
           showSelectedIcon: false,
