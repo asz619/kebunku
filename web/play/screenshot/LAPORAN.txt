@@ -1,7 +1,7 @@
 font Roboto: 24, ikon: 1, emoji: 1
 OK  beranda
 OK  panduan
-GAGAL  baca pupuk: Tidak ketemu: Found 0 widgets with text "Memilih & Memakai Pupuk": []
+OK  baca-pupuk
 OK  tanaman
 OK  profil-cabai
 OK  kebunku
