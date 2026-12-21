@@ -144,8 +144,11 @@ class KartuKebun extends StatelessWidget {
                 const SizedBox(height: 4),
                 Row(
                   children: [
-                    Text(teksPanen, style: TextStyle(fontSize: 12.5, color: cs.onSurfaceVariant)),
-                    const Spacer(),
+                    Expanded(
+                      child: Text(teksPanen,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontSize: 12.5, color: cs.onSurfaceVariant)),
+                    ),
                     if (s.tugas.isNotEmpty)
                       LabelKecil('${s.tugas.length} tugas', warna: const Color(0xFFEF6C00), ikon: Icons.notifications_active_outlined),
                   ],

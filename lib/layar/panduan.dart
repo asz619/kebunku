@@ -70,7 +70,8 @@ class KartuPanduan extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant, height: 1.3)),
                     const SizedBox(height: 4),
-                    Row(
+                    Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Icon(Icons.schedule, size: 13, color: cs.onSurfaceVariant),
                         const SizedBox(width: 3),

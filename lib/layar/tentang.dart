@@ -41,8 +41,10 @@ class LayarDisclaimer extends StatelessWidget {
           children: [
             const Icon(Icons.info_outline, color: Color(0xFFF57F17)),
             const SizedBox(width: 8),
-            Text('Sebelum mulai, mohon dibaca',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+            Expanded(
+              child: Text('Sebelum mulai, mohon dibaca',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+            ),
           ],
         ),
         const SizedBox(height: 12),
