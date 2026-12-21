@@ -45,6 +45,7 @@ Catatan: panduan di aplikasi ini adalah salah satu metode bertani rumahan. Masih
 Pendidikan (alternatif: Gaya Hidup)
 
 ## Isian Play Console
+- Kebijakan privasi: https://sites.google.com/view/kebunku-kebijakanprivasi
 - Keamanan data: tidak mengumpulkan data, tidak membagikan data.
 - Iklan: tidak berisi iklan.
 - Rating konten: isi kuesioner; tidak ada kekerasan/konten dewasa. Perhatikan: aplikasi menyebut pestisida dalam konteks pertanian.

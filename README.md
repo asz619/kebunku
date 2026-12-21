@@ -59,6 +59,6 @@ Workflow **Screenshot Play Store** merender 8 layar (1080×1920) dengan data con
 ## Sebelum rilis
 
 - Application ID: `id.kebunku.app` (di `tools/siapkan_android.py`). Tidak bisa diganti setelah upload pertama.
-- Kebijakan privasi: hosting `web/kebunku/privasi.html` (misalnya GitHub Pages atau Google Sites), lalu cantumkan alamatnya di Play Console.
+- Kebijakan privasi sudah online di Google Sites (akun zho4213): https://sites.google.com/view/kebunku-kebijakanprivasi — cantumkan alamat ini di Play Console. Bila isi `KEBIJAKAN_PRIVASI.md` berubah, ubah juga situs tersebut.
 - Teks listing Play Store ada di `web/play/LISTING.md`.
 - Ikon & feature graphic dibuat ulang dengan `python tools/buat_ikon.py`.
