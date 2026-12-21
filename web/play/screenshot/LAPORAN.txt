@@ -6,4 +6,6 @@ OK  tanaman
 OK  profil-cabai
 OK  kebunku
 OK  detail-cabai
+OK  cek-kendala
+OK  detail-kendala
 OK  alat
