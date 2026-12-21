@@ -108,7 +108,7 @@ void main() {
     await ketuk(t, find.descendant(of: find.byType(DaftarPanduan), matching: find.text(pMulai.judul)));
     expect(find.text('Perlengkapan dasar'), findsOneWidget);
     expect(find.textContaining('salah satu metode'), findsWidgets);
-    await t.pageBack();
+    await t.binding.handlePopRoute();
     await t.pumpAndSettle();
 
     // Lihat profil tanaman.
@@ -116,7 +116,7 @@ void main() {
     await t.pumpAndSettle();
     await ketuk(t, find.descendant(of: find.byType(DaftarTanaman), matching: find.text('Cabai Rawit')));
     expect(find.text('Langkah menanam'), findsOneWidget);
-    await t.pageBack();
+    await t.binding.handlePopRoute();
     await t.pumpAndSettle();
 
     // Tambah tanaman di Kebunku.
@@ -148,7 +148,7 @@ void main() {
     expect(Simpan.i.aktif.length, 1);
 
     // Alat hitung bisa dibuka.
-    await t.pageBack();
+    await t.binding.handlePopRoute();
     await t.pumpAndSettle();
     await t.tap(navigasi('Alat'));
     await t.pumpAndSettle();
