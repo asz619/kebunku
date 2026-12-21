@@ -1,0 +1,77 @@
+name: Build Android
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      # Pemeriksaan kode dan tes otomatis. Bila gagal, build dihentikan.
+      - name: Periksa kode
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Tes otomatis
+        run: flutter test test/app_test.dart
+
+      # Folder android/ dibuat otomatis di server, jadi tidak perlu Android Studio di komputer.
+      - name: Siapkan project Android
+        run: |
+          flutter create --platforms=android --org id.kebunku --project-name kebunku .
+          rm -f test/widget_test.dart
+          python3 tools/siapkan_android.py
+
+      - name: Pasang kunci upload (jika secret sudah diisi)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::Secret KEYSTORE_BASE64 belum ada. APK ditandatangani kunci debug (hanya untuk uji, tidak bisa diunggah ke Play Store)."
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
+          printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=upload-keystore.jks\n' \
+            "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD" "${KEY_ALIAS:-upload}" > android/key.properties
+          echo "ADA_KUNCI=1" >> "$GITHUB_ENV"
+
+      - name: Ikon aplikasi
+        run: dart run flutter_launcher_icons
+
+      - name: Build APK (untuk dicoba di HP)
+        run: flutter build apk --release --build-number=${{ github.run_number }}
+
+      - name: Build AAB (untuk Play Store)
+        if: env.ADA_KUNCI == '1'
+        run: flutter build appbundle --release --build-number=${{ github.run_number }}
+
+      # Artifact disimpan 3 hari saja karena kuota penyimpanan GitHub terbatas.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kebunku-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 3
+
+      - uses: actions/upload-artifact@v4
+        if: env.ADA_KUNCI == '1'
+        with:
+          name: kebunku-aab-playstore
+          path: build/app/outputs/bundle/release/app-release.aab
+          retention-days: 3

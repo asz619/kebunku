@@ -1,0 +1,57 @@
+name: Screenshot Play Store
+
+# Tanpa emulator: aplikasi dirender langsung oleh Flutter di server Linux
+# (layar 1080x1920 / 9:16), lalu PNG-nya di-commit ke web/play/screenshot/.
+# Jalan otomatis saat kode berubah, atau manual: Actions > Screenshot Play Store > Run workflow.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'test/screenshot_test.dart'
+      - '.github/workflows/screenshot.yml'
+      - 'lib/**'
+
+permissions:
+  contents: write
+
+jobs:
+  foto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Pasang font Roboto dan emoji
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y fonts-noto-color-emoji
+          sudo apt-get install -y fonts-roboto-unhinted || sudo apt-get install -y fonts-roboto
+          flutter precache --universal || true
+
+      - run: flutter pub get
+
+      - name: Render screenshot
+        run: |
+          export FONT_DIRS="$FLUTTER_ROOT/bin/cache/artifacts/material_fonts:/usr/share/fonts/truetype/roboto:/usr/share/fonts/truetype/noto"
+          rm -rf test/shots
+          flutter test test/screenshot_test.dart --update-goldens || echo "TEST GAGAL (lihat LAPORAN)"
+          ls -la test/shots || true
+          cat test/shots/LAPORAN.txt || true
+
+      - name: Simpan ke repo
+        run: |
+          rm -rf web/play/screenshot
+          mkdir -p web/play/screenshot
+          cp test/shots/* web/play/screenshot/ || true
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add web/play/screenshot
+          git commit -m "Screenshot Play Store otomatis [skip ci]" || echo "tidak ada perubahan"
+          git pull --rebase
+          git push

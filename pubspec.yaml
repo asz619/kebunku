@@ -1,0 +1,29 @@
+name: kebunku
+description: KebunKu - panduan dan catatan bertani skala rumahan untuk pemula.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  shared_preferences: ^2.3.2
+
+dev_dependencies:
+  flutter_launcher_icons: ^0.14.1
+  flutter_test:
+    sdk: flutter
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/ikon.png
+  adaptive_icon_background: "#E8F5E9"
+  adaptive_icon_foreground: assets/ikon_depan.png
+
+flutter:
+  uses-material-design: true

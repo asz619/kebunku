@@ -1,0 +1,13 @@
+.dart_tool/
+.packages
+build/
+android/
+ios/
+*.jks
+*.p12
+key.properties
+KEYSTORE_BASE64.txt
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+test/shots/
