@@ -7,6 +7,7 @@ Aplikasi Android (Flutter) untuk bertani skala rumahan, khusus pemula. Bekerja *
 - **Panduan** (14 artikel): langkah pertama, lokasi & cahaya, wadah, media tanam, memilih benih & bibit, menyemai & pindah tanam, memilih & memakai pupuk, kompos rumahan, menyiram, hama & penyakit, musim hujan/kemarau, panen, hidroponik sederhana, kesalahan umum pemula.
 - **Tanaman** (20 profil): sayur daun, sayur buah, bumbu & herbal. Tiap profil berisi cahaya, air, wadah, media, langkah menanam, pupuk, hama, tanda siap panen, dan tips.
 - **Kebunku**: catat tanaman yang sedang ditanam. Aplikasi menghitung umur, fase, jadwal pindah tanam, jadwal pupuk susulan, dan perkiraan panen, plus jurnal (siram, pupuk, hama, panen + berat).
+- **Cek Kendala** (31 masalah): penyakit jamur, bakteri, virus, hama, kekurangan/kelebihan hara, dan masalah perawatan. Dicari dari bagian tanaman yang bermasalah, jenis tanaman, atau kata gejala. Tiap kendala berisi gejala, penyebab, cara mengatasi, pencegahan, dan tanaman yang sering terkena. Data di `lib/data/kendala.dart`.
 - **Beranda**: daftar "perlu dicek hari ini" dan tips harian.
 - **Alat hitung**: kebutuhan media tanam per polybag/pot, takaran larutan pupuk dari label, dan jumlah tanaman per bedeng.
 - **Disclaimer**: wajib dibaca saat aplikasi pertama dibuka, tampil di setiap panduan dan profil tanaman, dan lengkap di halaman Tentang. Isinya: panduan ini adalah salah satu metode, masih banyak metode lain yang dipakai orang dan mungkin berbeda.
@@ -19,6 +20,7 @@ lib/
   models.dart            Panduan, Blok isi, Tanaman, TanamanKu, Catatan
   data/panduan.dart      ISI SEMUA PANDUAN + teks disclaimer + tips harian
   data/tanaman.dart      PROFIL 20 TANAMAN (umur panen, jadwal pupuk, dll.)
+  data/kendala.dart      31 PENYAKIT, HAMA & MASALAH (gejala, penyebab, cara mengatasi)
   jadwal.dart            hitungan umur, fase, agenda, tugas harian
   simpan.dart            penyimpanan lokal (shared_preferences)
   format.dart            format tanggal & angka Indonesia

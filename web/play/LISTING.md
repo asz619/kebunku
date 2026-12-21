@@ -4,7 +4,7 @@
 KebunKu: Panduan Bertani Rumah
 
 ## Deskripsi singkat (maks 80 karakter)
-Panduan & catatan bertani di rumah untuk pemula: benih, pupuk, hama, panen.
+Panduan bertani rumahan untuk pemula: benih, pupuk, cek penyakit & hama, panen.
 
 ## Deskripsi lengkap
 Ingin menanam sayur sendiri di teras, halaman sempit, atau atap rumah, tapi bingung mulai dari mana? KebunKu menemani Anda belajar bertani skala rumahan langkah demi langkah.
@@ -27,6 +27,9 @@ Ingin menanam sayur sendiri di teras, halaman sempit, atau atap rumah, tapi bing
 
 🌱 20 PROFIL TANAMAN
 Kangkung, bayam, sawi, pakcoy, selada, seledri, cabai rawit, cabai keriting, tomat, terong, mentimun, kacang panjang, okra, daun bawang, bawang merah, kemangi, serai, jahe, kunyit, dan mint. Lengkap dengan kebutuhan cahaya dan air, ukuran wadah, media, langkah menanam, pupuk, hama, dan tanda siap panen.
+
+🩺 CEK KENDALA TANAMAN
+Daun menguning, berbercak, keriting, layu, berlubang, atau buah busuk? Cari dari gejala yang terlihat. Ada 31 masalah yang sering muncul (penyakit jamur, bakteri, virus, hama, kekurangan hara, dan kesalahan perawatan), lengkap dengan penyebab, cara mengatasi yang ramah, dan pencegahannya.
 
 🪴 CATATAN KEBUN
 Catat tanaman Anda, dan KebunKu menghitung umur tanaman, jadwal pindah tanam, jadwal pupuk susulan, serta perkiraan panen. Catat juga penyiraman, pemupukan, serangan hama, dan berat hasil panen.
